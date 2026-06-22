@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>✧･ﾟ: *✧･ﾟ:* Anime Weather *:･ﾟ✧*:･ﾟ✧</h1>
+        
+        <form method="POST" class="search-box">
+            <input type="text" name="city" placeholder="Enter city..." required>
+            <input type="text" name="country" placeholder="Enter country code (e.g., US, JP)" required>
+            <button type="submit">Check Weather ☆</button>
+        </form>
+        
+        {% if error %}
+            <div class="error-box">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+        
+        {% if weather %}
+            <div class="weather-card {{ weather.weather_class }}">
+                <h2>{{ weather.city }}, {{ weather.country }}</h2>
+                
+                <div class="weather-display">
+                    <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" 
+                         alt="{{ weather.description }}" class="weather-icon">
+                    
+                    <div class="temp">{{ weather.temp }}°C</div>
+                </div>
+                
+                <p class="description">{{ weather.description | capitalize }}</p>
+                
+                <div class="anime-character"></div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

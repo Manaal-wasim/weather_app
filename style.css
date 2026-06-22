@@ -1,0 +1,171 @@
+/* Base styles */
+body {
+    font-family: 'VT323', monospace;
+    background-color: #ffebf3;
+    color: #5a3d7a;
+    margin: 0;
+    padding: 20px;
+    background-image: url('../images/anime_bg.png');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    border: 3px solid #ff9ec6;
+}
+
+h1 {
+    font-family: 'Press Start 2P', cursive;
+    text-align: center;
+    color: #ff6b9e;
+    text-shadow: 2px 2px 0 #fff, 4px 4px 0 #ff9ec6;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+/* Search box styles */
+.search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    padding: 12px;
+    border: 2px solid #b388ff;
+    border-radius: 8px;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.search-box button {
+    padding: 12px;
+    background-color: #ff6b9e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'VT323', monospace;
+    font-size: 1.3rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 0 #d14d7e;
+}
+
+.search-box button:hover {
+    background-color: #ff4785;
+    transform: translateY(-2px);
+}
+
+.search-box button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #d14d7e;
+}
+
+/* Weather card styles */
+.weather-card {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 2px dashed #b388ff;
+    position: relative;
+    overflow: hidden;
+}
+
+.weather-card h2 {
+    margin-top: 0;
+    color: #7e57c2;
+    font-size: 1.8rem;
+}
+
+.weather-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.weather-icon {
+    width: 100px;
+    height: 100px;
+}
+
+.temp {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ff4785;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.description {
+    font-size: 1.5rem;
+    color: #5a3d7a;
+    margin-bottom: 0;
+}
+
+/* Anime character decoration */
+.anime-character {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    bottom: 20px;
+    right: 20px;
+    transition: all 0.5s ease;
+}
+.weather-card.sunny .anime-character {
+    background-image: url('../images/chibi_sunny.png');
+    transform: scale(1.1);
+}
+
+.weather-card.rainy .anime-character {
+    background-image: url('../images/chibi_rainy.png');
+    transform: scale(0.9);
+}
+
+.weather-card.cloudy .anime-character {
+    background-image: url('../images/chibi_cloudy.png');
+    transform: scale(0.95) rotate(-5deg);
+}
+
+.weather-card.snowy .anime-character {
+    background-image: url('../images/chibi_snowy.png');
+    transform: scale(0.85);
+}
+
+.weather-card.stormy .anime-character {
+    background-image: url('../images/chibi_stormy.png');
+    transform: scale(0.8) rotate(5deg);
+}
+
+/* Error box */
+.error-box {
+    background-color: #ffebee;
+    border: 2px solid #ef9a9a;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: #c62828;
+    font-size: 1.2rem;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.4rem;
+    }
+}
